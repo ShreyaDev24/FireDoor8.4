@@ -4740,7 +4740,10 @@ function LeafSetBesPoke($request,$userIds,string $configurationDoor){
             // NOTE: door_leaf_facing.Key is only unique WITHIN a doorLeafFacing category — must
             // filter by category too, or ->first() can silently grab a different category's price.
             $doorLeafFacing = DoorLeafFacing::join('selected_door_leaf_facing','door_leaf_facing.id','selected_door_leaf_facing.doorLeafFacingId')->wherein('selected_door_leaf_facing.userId', $userIds)->where('door_leaf_facing.'.$configurationDoor,$request->issingleconfiguration)->where('door_leaf_facing.doorLeafFacing',$request->doorLeafFacing)->where('door_leaf_facing.Key',$request->doorLeafFacing)->first();
-            if(empty($doorLeafFacing->selectedPrice)){
+            if ($doorLeafFacing) {
+                $doorLeafFacing->selectedPrice = $doorLeafFacing->selectedPrice ?? 0;
+            } else {
+                $doorLeafFacing = new DoorLeafFacing();
                 $doorLeafFacing->selectedPrice = 0;
             }
 
