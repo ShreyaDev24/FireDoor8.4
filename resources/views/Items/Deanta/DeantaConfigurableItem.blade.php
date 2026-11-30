@@ -168,7 +168,7 @@
                     <input type="hidden" name="pageIdentity" id="pageIdentity" value="6">
                     <input type="hidden" name="version_id" value="<?= (!is_null($versionId))?$versionId:0; ?>">
                     <input type="hidden" name="SvgImage" value=""/>
-                    
+
                     <div class="tab-content">
                         <div id="main-options-section" class="tab-pane active">
                             @include("Items.Deanta.DeantaDoorModules.MainOptions")
@@ -996,6 +996,9 @@ var SelectedOptionsJson = JSON.stringify(<?= json_encode($selected_option_data);
 
     @if(isset($Item["FrameFinish"]) && $Item["FrameFinish"] == "Painted_Finish")
     FrameFinishChange(false ,  'framefinish');
+    @endif
+    @if(isset($Item["GlazingBeadFinish"]) && $Item["GlazingBeadFinish"] == "Painted_Finish")
+    FrameFinishChange(false ,  'glazingBeadFinish');
     @endif
 
     @if(isset($Item['ArchitraveMaterial']) && $Item['Architrave'] == 'Yes')

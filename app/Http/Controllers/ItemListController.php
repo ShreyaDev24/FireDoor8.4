@@ -1234,6 +1234,8 @@ class ItemListController extends Controller
                         'glazingBeadsHeight'                    => $request->glazingBeadsHeight,
                         'glazingBeadsFixingDetail'              => $request->glazingBeadsFixingDetail,
                         'GlazingBeadSpecies'                    => $request->glazingBeadSpecies,
+                        'GlazingBeadFinish'                    => $request->glazingBeadFinish,
+                        'GlazingBeadFinishColor'                => $request->glazingBeadFinishColor,
                         'GlazingTestRef'                        => $request->glazingTestRef,
 
                     //Frame
@@ -1540,6 +1542,8 @@ class ItemListController extends Controller
                         $item->glazingBeadsHeight = $request->glazingBeadsHeight;
                         $item->glazingBeadsFixingDetail = $request->glazingBeadsFixingDetail;
                         $item->GlazingBeadSpecies = $request->glazingBeadSpecies;
+                        $item->GlazingBeadFinish = $request->glazingBeadFinish;
+                        $item->GlazingBeadFinishColor = $request->glazingBeadFinishColor;
                         $item->GlazingTestRef = $request->glazingTestRef;
 
                     //Frame

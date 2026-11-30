@@ -211,6 +211,8 @@ class ScheduleOrderVicaima extends DefaultValueBinder implements FromCollection,
             $glazingBeadsHeight = $item[$i]->glazingBeadsHeight;
             $glazingBeadsFixingDetail = $item[$i]->glazingBeadsFixingDetail;
             $GlazingBeadSpecies = lippingSpeciesName($item[$i]->GlazingBeadSpecies);
+            $GlazingBeadFinish = $item[$i]->GlazingBeadFinish;
+            $GlazingBeadFinishColor = $item[$i]->GlazingBeadFinishColor;
             //Frame
             $FrameMaterial = lippingSpeciesName($item[$i]->FrameMaterial);
             $FrameType = $item[$i]->FrameType;
@@ -441,6 +443,8 @@ class ScheduleOrderVicaima extends DefaultValueBinder implements FromCollection,
                 $glazingBeadsHeight,
                 $glazingBeadsFixingDetail,
                 $GlazingBeadSpecies,
+                $GlazingBeadFinish,
+                $GlazingBeadFinishColor,
                 $FrameMaterial,
                 $FrameType,
                 $PlantonStopWidth,
@@ -684,6 +688,8 @@ class ScheduleOrderVicaima extends DefaultValueBinder implements FromCollection,
             'glazing Beads Height ',
             'glazing Beads Fixing Detail ',
             'Glazing Bead Species ',
+            'Glazing Bead Finish ',
+            'Glazing Bead Finish Color ',
             'Frame Material ',
             'Frame Type ',
             'Plant on Stop Width ',
@@ -850,7 +856,7 @@ class ScheduleOrderVicaima extends DefaultValueBinder implements FromCollection,
                     ],
 
                 ];
-                $event->sheet->getStyle("A1:GX1")->getAlignment()->setTextRotation(90)->setWrapText(true);
+                $event->sheet->getStyle("A1:GZ1")->getAlignment()->setTextRotation(90)->setWrapText(true);
                 $event->sheet->getDelegate()->getRowDimension(10)->setRowHeight(60);
                 $event->sheet->getDelegate()->getStyle($cellRange)->applyFromArray($styleArray);
             },
