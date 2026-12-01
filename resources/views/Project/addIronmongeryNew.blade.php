@@ -140,6 +140,7 @@ input[type=number]::-webkit-outer-spin-button {
             {{csrf_field()}}
             <input type="hidden" name="addironmongeryID" value="@if(isset($item)){{$item->id}}@endif">
             <input type="hidden" name="ProjectId" id="ProjectId" value="@if(!empty($pid)){{$pid}}@endif">
+            <input type="hidden" name="return_url" value="{{ $returnUrl ?? '' }}">
             <div class="tab-content">
                 <!-- Fitting Hardware/Ironmongery -->
                 <div class="main-card mb-3 custom_card">

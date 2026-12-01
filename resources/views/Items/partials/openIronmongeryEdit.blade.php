@@ -8,6 +8,9 @@
     <input type="hidden"
            name="updAddIronmongery"
            id="selectedIronmongeryEditId">
+    <input type="hidden"
+           name="return_url"
+           id="ironmongeryReturnUrl">
 </form>
 <script>
 window.addEventListener('load', function () {
@@ -21,6 +24,7 @@ window.addEventListener('load', function () {
     }
 
     jQuery(document).on('click', '.editSelectedIronmongery', function () {
+
         var selectedId = jQuery('#IronmongeryID').val();
 
         if (!selectedId) {
@@ -29,11 +33,17 @@ window.addEventListener('load', function () {
         }
 
         var $editForm = jQuery('#openIronmongeryEdit');
+
         if (!$editForm.length) {
             return;
         }
 
+        // Selected Ironmongery ID
         jQuery('#selectedIronmongeryEditId').val(selectedId);
+
+        // Capture the current page URL
+        jQuery('#ironmongeryReturnUrl').val(window.location.href);
+
         $editForm.submit();
     });
 });

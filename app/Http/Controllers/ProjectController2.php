@@ -2077,6 +2077,15 @@ $sn++;
         // $project->editBy = Auth::user()->id;
         // $project->updated_at = date('Y-m-d H:i:s');
         // $project->save();
+        $returnUrl = $request->return_url;
+
+        if ($returnUrl &&
+            parse_url($returnUrl, PHP_URL_HOST) === $request->getHost()) {
+
+            return redirect()->to($returnUrl)
+                            ->with('success', 'Ironmongery updated successfully.');
+        }
+
         if(!is_null($update_val)){
             if(!empty($request->ProjectId)){
                 return redirect('/project/quotation-list/'.$project->GeneratedKey)->with('success', 'Ironmongery updated successfully!');
@@ -2379,7 +2388,7 @@ $sn++;
             $list = $this->setValue("MiscellaneousKey", $list, $Miscellaneous, $MiscellaneousPrice);
         }
 
-
+        $returnUrl = $request->return_url;
 
         return view('Project.addIronmongeryNew',['tooltip' => $tooltip,'pid' => $pid,'item'=> $item,'Hinges' => $Hinges , 'FloorSpring' => $FloorSpring,'LocksAndLatches' => $LocksAndLatches, 'FlushBolts' => $FlushBolts , 'ConcealedOverheadCloser' => $ConcealedOverheadCloser , 'PullHandles' => $PullHandles , 'PushHandles' => $PushHandles , 'KickPlates' => $KickPlates , 'DoorSelectors' => $DoorSelectors , 'PanicHardware' => $PanicHardware , 'Doorsecurityviewer' => $Doorsecurityviewer , 'Morticeddropdownseals' => $Morticeddropdownseals , 'Facefixeddropseals' => $Facefixeddropseals , 'ThresholdSeal' => $ThresholdSeal , 'AirTransferGrill' => $AirTransferGrill , 'Letterplates' => $Letterplates , 'CableWays' => $CableWays , 'SafeHinge' => $SafeHinge , 'LeverHandle' => $LeverHandle , 'DoorSinage' => $DoorSinage , 'FaceFixedDoorCloser' => $FaceFixedDoorCloser , 'Thumbturn' => $Thumbturn , 'KeyholeEscutchen' => $KeyholeEscutchen,
         'HingesPrice' => $HingesPrice,
@@ -2413,6 +2422,7 @@ $sn++;
         'Miscellaneous' => $Miscellaneous,
         'MiscellaneousPrice' => $MiscellaneousPrice,
         'list' => $list,
+        'returnUrl' => $returnUrl,
         'folders' => $folders
         ]);
 
