@@ -7480,6 +7480,39 @@ class DoorScheduleController extends Controller
     }
 
 
+    /**
+     * AJAX: latest data (incl. additional_info) for one Ironmongery set, so the
+     * Door Add/Edit page can refresh IronmongeryJson without reloading.
+     */
+    public function refreshIronmongery($id)
+    {
+        // Same accessible-user scope as addConfigurationCadItem / editConfigurationCadItem.
+        $UserIds = CompanyUsers();
+
+        $setIronmongery = AddIronmongery::whereIn('UserId', $UserIds)
+            ->where('id', $id)
+            ->get();
+
+        if ($setIronmongery->isEmpty()) {
+            return response()->json(['status' => false, 'message' => 'Ironmongery set not found.'], 404);
+        }
+
+        $IronmongeryInfoSet = [
+            'Hinges', 'FloorSpring', 'LocksAndLatches', 'FlushBolts', 'ConcealedOverheadCloser',
+            'PullHandles', 'PushHandles', 'KickPlates', 'DoorSelectors', 'PanicHardware',
+            'Doorsecurityviewer', 'Morticeddropdownseals', 'Facefixeddropseals', 'ThresholdSeal',
+            'AirTransferGrill', 'Letterplates', 'CableWays', 'SafeHinge', 'LeverHandle', 'DoorSinage',
+            'FaceFixedDoorCloser', 'Thumbturn', 'KeyholeEscutchen', 'DoorStops', 'Cylinders'
+        ];
+
+        $this->attachIronmongeryAdditionalInfo($setIronmongery, $IronmongeryInfoSet);
+
+        return response()->json([
+            'status' => true,
+            'ironmongery' => $setIronmongery->first(),
+        ]);
+    }
+
     public function addConfigurationCadItem($id, $vid = null, $itemId = null)
     {
         $__totalStart = microtime(true);
