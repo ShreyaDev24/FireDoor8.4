@@ -2082,6 +2082,15 @@ $sn++;
         if ($returnUrl &&
             parse_url($returnUrl, PHP_URL_HOST) === $request->getHost()) {
 
+            // Opened from the Door Add/Edit page: DB save succeeded, so tell the opener
+            // tab (AJAX refresh, no reload) instead of showing the door page again here.
+            if ($request->source_page === 'door-config' && $store == true) {
+                return view('Project.ironmongerySavedNotify', [
+                    'ironmongeryId' => $item->id,
+                    'returnUrl' => $returnUrl,
+                ]);
+            }
+
             return redirect()->to($returnUrl)
                             ->with('success', 'Ironmongery updated successfully.');
         }
@@ -2423,6 +2432,7 @@ $sn++;
         'MiscellaneousPrice' => $MiscellaneousPrice,
         'list' => $list,
         'returnUrl' => $returnUrl,
+        'sourcePage' => $request->source_page,
         'folders' => $folders
         ]);
 
