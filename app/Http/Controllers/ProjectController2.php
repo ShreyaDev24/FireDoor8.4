@@ -2078,16 +2078,20 @@ $sn++;
         // $project->updated_at = date('Y-m-d H:i:s');
         // $project->save();
         $returnUrl = $request->return_url;
+        // Halspan door config sends this so a full navigation back to the door URL
+        // is skipped. Other door cores leave it empty and keep the previous return path.
+        $preserveDoorState = (string) $request->input('preserve_door_state') === '1';
 
         if ($returnUrl &&
             parse_url($returnUrl, PHP_URL_HOST) === $request->getHost()) {
 
             // Opened from the Door Add/Edit page: DB save succeeded, so tell the opener
             // tab (AJAX refresh, no reload) instead of showing the door page again here.
-            if ($request->source_page === 'door-config' && $store == true) {
+            if (($request->source_page === 'door-config' || $preserveDoorState) && $store == true) {
                 return view('Project.ironmongerySavedNotify', [
                     'ironmongeryId' => $item->id,
                     'returnUrl' => $returnUrl,
+                    'preserveDoorState' => $preserveDoorState,
                 ]);
             }
 
@@ -2433,6 +2437,7 @@ $sn++;
         'list' => $list,
         'returnUrl' => $returnUrl,
         'sourcePage' => $request->source_page,
+        'preserveDoorState' => (string) $request->input('preserve_door_state') === '1',
         'folders' => $folders
         ]);
 
