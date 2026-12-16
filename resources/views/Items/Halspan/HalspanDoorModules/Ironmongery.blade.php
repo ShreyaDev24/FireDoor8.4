@@ -54,14 +54,14 @@
                                     <option value="">Select Ironmongery Set</option>
                                 </select>
                                 <button type="button"
+                                        class="btn btn-info ml-2 flex-shrink-0 addSelectedIronmongery"
+                                        title="Add a new Ironmongery Set">
+                                    Add
+                                </button>
+                                <button type="button"
                                         class="btn btn-info ml-2 flex-shrink-0 editSelectedIronmongery"
                                         title="Edit Ironmongery">
                                     Edit
-                                </button>
-                                <button type="button"
-                                        class="btn btn-info ml-2 flex-shrink-0 refreshSelectedIronmongery"
-                                        title="Refresh the selected ironmongery set and update the CAD">
-                                    Refresh
                                 </button>
                             </div>
                         </div>

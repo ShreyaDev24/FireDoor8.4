@@ -5504,9 +5504,15 @@ class DoorScheduleController extends Controller
 
         $this->attachIronmongeryAdditionalInfo($setIronmongery, $IronmongeryInfoSet);
 
+        $ironmongery = $setIronmongery->first();
+        $ironmongery->load(['folders' => function ($query) {
+            $query->select('folders.id', 'folders.name');
+        }]);
+
         return response()->json([
             'status' => true,
-            'ironmongery' => $setIronmongery->first(),
+            'ironmongery' => $ironmongery,
+            'folder_ids' => $ironmongery->folders->pluck('id')->values(),
         ]);
     }
 

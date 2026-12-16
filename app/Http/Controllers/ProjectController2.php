@@ -1974,7 +1974,7 @@ $sn++;
     }
 
     //globle ironmongery set
-    public function ironmongeryadd()
+    public function ironmongeryadd(Request $request)
     {
         $item = null;
         $hinge = null;
@@ -1982,8 +1982,20 @@ $sn++;
         $tooltip = Tooltip::first();
         $list = IronmongeryName::where('status',1)->orderBy('name','ASC')->get();
         $folders = Folder::withCount('ironmongerySets')->where('user_id',Auth::user()->id)->get();
+        $doorContext = $this->resolveDoorIronmongeryContext($request);
         //dd($item, $tooltip, $hinge);
-        return view('Project.addIronmongeryNew',['tooltip' => $tooltip, 'item' => $item, 'hinge' => $hinge, 'FloorSpring' => $FloorSpring, 'list' => $list, 'folders' => $folders]);
+        return view('Project.addIronmongeryNew',[
+            'tooltip' => $tooltip,
+            'item' => $item,
+            'hinge' => $hinge,
+            'FloorSpring' => $FloorSpring,
+            'list' => $list,
+            'folders' => $folders,
+            'returnUrl' => $doorContext['returnUrl'],
+            'sourcePage' => $doorContext['sourcePage'],
+            'preserveDoorState' => $doorContext['preserveDoorState'],
+            'selectedFolderId' => $doorContext['folderId'],
+        ]);
         // return view('Project.addironmongery',compact('tooltip','pid','item','hinge' , 'FloorSpring','LocksAndLatches', 'FlushBolts' , 'ConcealedOverheadCloser' , 'PullHandles' , 'PushHandles' , 'KickPlates' ,'DoorSelectors' ,'PanicHardware', 'Doorsecurityviewer' , 'Morticeddropdownseals' , 'Facefixeddropseals' , 'ThresholdSeal' , 'AirTransferGrill' , 'Letterplates' , 'CableWays' , 'SafeHinge' , 'LeverHandle'  , 'DoorSinage'  , 'FaceFixedDoorCloser' , 'Thumbturn'  , 'KeyholeEscutchen'));
     }
 
@@ -2077,17 +2089,21 @@ $sn++;
         // $project->editBy = Auth::user()->id;
         // $project->updated_at = date('Y-m-d H:i:s');
         // $project->save();
-        $returnUrl = $request->return_url;
+        // Prefer posted values; fall back to the door-originated Folders session.
+        $returnUrl = $request->return_url ?: session('door_ironmongery_return_url');
+        $sourcePage = $request->source_page ?: session('door_ironmongery_source_page');
         // Halspan door config sends this so a full navigation back to the door URL
         // is skipped. Other door cores leave it empty and keep the previous return path.
-        $preserveDoorState = (string) $request->input('preserve_door_state') === '1';
+        $preserveDoorState = (string) $request->input('preserve_door_state') === '1'
+            || (string) session('door_ironmongery_preserve') === '1';
 
         if ($returnUrl &&
             parse_url($returnUrl, PHP_URL_HOST) === $request->getHost()) {
 
             // Opened from the Door Add/Edit page: DB save succeeded, so tell the opener
             // tab (AJAX refresh, no reload) instead of showing the door page again here.
-            if (($request->source_page === 'door-config' || $preserveDoorState) && $store == true) {
+            if (($sourcePage === 'door-config' || $preserveDoorState) && $store == true) {
+                $this->clearDoorIronmongeryContext();
                 return view('Project.ironmongerySavedNotify', [
                     'ironmongeryId' => $item->id,
                     'returnUrl' => $returnUrl,
@@ -2974,10 +2990,93 @@ $sn++;
         return back()->with('success','Updated successfully');
     }
 
-    public function foldersIndex()
+    public function foldersIndex(Request $request)
     {
+        $doorContext = $this->resolveDoorIronmongeryContext($request);
         $folders = Folder::withCount('ironmongerySets')->where('user_id',Auth::user()->id)->get();
-        return view('Project.folders.index', compact('folders'));
+        return view('Project.folders.index', [
+            'folders' => $folders,
+            'returnUrl' => $doorContext['returnUrl'],
+            'sourcePage' => $doorContext['sourcePage'],
+            'preserveDoorState' => $doorContext['preserveDoorState'],
+        ]);
+    }
+
+    /**
+     * Keep the Halspan door return context while the user creates a pack from the door.
+     */
+    private function resolveDoorIronmongeryContext(Request $request): array
+    {
+        $hasDoorParams = $request->filled('return_url')
+            || $request->filled('preserve_door_state')
+            || $request->filled('source_page')
+            || $request->filled('folder_id');
+
+        // Opening Folders from the sidebar should not reuse a previous door return URL.
+        if (!$hasDoorParams && $request->routeIs('folders.index')) {
+            $this->clearDoorIronmongeryContext();
+            return [
+                'returnUrl' => null,
+                'sourcePage' => '',
+                'preserveDoorState' => false,
+                'folderId' => null,
+            ];
+        }
+
+        $returnUrl = $request->input('return_url', session('door_ironmongery_return_url'));
+        $sourcePage = $request->input('source_page', session('door_ironmongery_source_page', ''));
+        $preserveDoorState = (string) $request->input(
+            'preserve_door_state',
+            session('door_ironmongery_preserve', '')
+        ) === '1';
+        $folderId = $request->input('folder_id', session('door_ironmongery_folder_id'));
+
+        if ($returnUrl && parse_url($returnUrl, PHP_URL_HOST) === $request->getHost()) {
+            session([
+                'door_ironmongery_return_url' => $returnUrl,
+                'door_ironmongery_source_page' => $sourcePage ?: 'door-config',
+                'door_ironmongery_preserve' => $preserveDoorState ? '1' : '',
+                'door_ironmongery_folder_id' => $folderId,
+            ]);
+        } elseif (!$hasDoorParams) {
+            $returnUrl = session('door_ironmongery_return_url');
+            $sourcePage = session('door_ironmongery_source_page', '');
+            $preserveDoorState = (string) session('door_ironmongery_preserve') === '1';
+            $folderId = session('door_ironmongery_folder_id');
+
+            // Sidebar Add Ironmongery should not keep a previous door folder selection.
+            if ($request->routeIs('ironmongeryadd') && !$preserveDoorState) {
+                $this->clearDoorIronmongeryContext();
+                return [
+                    'returnUrl' => null,
+                    'sourcePage' => '',
+                    'preserveDoorState' => false,
+                    'folderId' => null,
+                ];
+            }
+        } else {
+            $returnUrl = null;
+            $sourcePage = '';
+            $preserveDoorState = false;
+            $folderId = $request->input('folder_id');
+        }
+
+        return [
+            'returnUrl' => $returnUrl,
+            'sourcePage' => $sourcePage,
+            'preserveDoorState' => $preserveDoorState,
+            'folderId' => $folderId,
+        ];
+    }
+
+    private function clearDoorIronmongeryContext(): void
+    {
+        session()->forget([
+            'door_ironmongery_return_url',
+            'door_ironmongery_source_page',
+            'door_ironmongery_preserve',
+            'door_ironmongery_folder_id',
+        ]);
     }
 
     public function foldersCreate()

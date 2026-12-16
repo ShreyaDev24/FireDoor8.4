@@ -51,7 +51,73 @@
         });
     }
 
-    function applyIronmongeryUpdate(updated) {
+    function folderOptionName(folderId) {
+        if (!window.jQuery) {
+            return '';
+        }
+        return jQuery('#folder_id option').filter(function () {
+            return String(this.value) === String(folderId);
+        }).first().text() || '';
+    }
+
+    // Newly created packs are missing from the door page map/dropdown until we
+    // add them. Existing packs only need their Setname kept in sync.
+    function syncFolderIronmongeryEntry(updated, folderIds) {
+        if (!preserveDoorState || !updated || typeof folderIronmongeryMap === 'undefined' || !folderIronmongeryMap) {
+            return;
+        }
+
+        var id = String(updated.id);
+        var folders = Array.isArray(folderIds) ? folderIds : [];
+        if (!folders.length && updated.folders && updated.folders.length) {
+            folders = updated.folders.map(function (folder) {
+                return folder.id;
+            });
+        }
+
+        var found = false;
+        Object.keys(folderIronmongeryMap).forEach(function (folderId) {
+            var rows = folderIronmongeryMap[folderId] || [];
+            for (var r = 0; r < rows.length; r++) {
+                if (String(rows[r].ironmongery_id) === id) {
+                    rows[r].Setname = updated.Setname || rows[r].Setname;
+                    found = true;
+                }
+            }
+        });
+
+        if (found || !folders.length) {
+            return;
+        }
+
+        folders.forEach(function (folderId) {
+            var key = String(folderId);
+            if (!folderIronmongeryMap[key]) {
+                folderIronmongeryMap[key] = [];
+            }
+            var alreadyListed = folderIronmongeryMap[key].some(function (row) {
+                return String(row.ironmongery_id) === id;
+            });
+            if (alreadyListed) {
+                return;
+            }
+            folderIronmongeryMap[key].push({
+                folder_id: Number(folderId) || folderId,
+                name: folderOptionName(folderId),
+                ironmongery_id: updated.id,
+                Setname: updated.Setname || ('Set ' + updated.id)
+            });
+        });
+
+        // populateIronmongeryDropdown reads this array snapshot once on load.
+        if (typeof folderIronmongeryArray !== 'undefined') {
+            try {
+                folderIronmongeryArray = Object.values(folderIronmongeryMap);
+            } catch (e) {}
+        }
+    }
+
+    function applyIronmongeryUpdate(updated, folderIds) {
         var list = [];
         try {
             list = JSON.parse(window.IronmongeryJson || '[]') || [];
@@ -85,6 +151,67 @@
             }).text(updated.Setname);
         }
         syncFolderSetName(updated);
+        syncFolderIronmongeryEntry(updated, folderIds);
+        return !replaced;
+    }
+
+    function selectIronmongeryOnDoor(updated, folderIds) {
+        if (!preserveDoorState || !window.jQuery || !updated) {
+            return false;
+        }
+
+        var ironmongeryId = String(updated.id);
+        var folders = Array.isArray(folderIds) ? folderIds.map(String) : [];
+        if (!folders.length && updated.folders && updated.folders.length) {
+            folders = updated.folders.map(function (folder) {
+                return String(folder.id);
+            });
+        }
+
+        var currentFolder = String(jQuery('#folder_id').val() || '');
+        var targetFolder = currentFolder;
+        if (folders.length) {
+            if (!targetFolder || folders.indexOf(targetFolder) === -1) {
+                targetFolder = folders[0];
+            }
+        }
+
+        if (jQuery('#ironmongerySet').length && jQuery('#ironmongerySet').val() !== 'Yes') {
+            jQuery('#ironmongerySet').val('Yes').trigger('change');
+        }
+
+        if (targetFolder && jQuery('#folder_id').length && String(jQuery('#folder_id').val()) !== targetFolder) {
+            jQuery('#folder_id').val(targetFolder).trigger('change');
+        } else if (targetFolder && jQuery('#folder_id').length) {
+            jQuery('#folder_id').trigger('change');
+        }
+
+        if (!jQuery('#IronmongeryID option').filter(function () {
+            return String(this.value) === ironmongeryId;
+        }).length) {
+            jQuery('#IronmongeryID').append(
+                jQuery('<option></option>')
+                    .attr('value', ironmongeryId)
+                    .text(updated.Setname || ('Set ' + ironmongeryId))
+            );
+        }
+
+        jQuery('#IronmongeryID').prop('disabled', false).val(ironmongeryId);
+        jQuery('#ironmongeryid').val(ironmongeryId);
+        jQuery('#ironmongeryWrapper').show();
+        jQuery('#IronmongeryID').trigger('change');
+        return true;
+    }
+
+    function redrawHalspanCad() {
+        if (!preserveDoorState || typeof window.refreshHalspanCad !== 'function') {
+            return;
+        }
+        try {
+            window.refreshHalspanCad();
+        } catch (err) {
+            console.error('Unable to redraw CAD after ironmongery update', err);
+        }
     }
 
     function requestIronmongeryRefresh(ironmongeryId, force) {
@@ -106,20 +233,23 @@
             dataType: 'json',
             success: function (response) {
                 if (response && response.status && response.ironmongery) {
-                    applyIronmongeryUpdate(response.ironmongery);
-                    // Redraw only if a set is already chosen and it is the one that changed.
-                    if (String(jQuery('#IronmongeryID').val()) === String(ironmongeryId)) {
+                    var wasNew = applyIronmongeryUpdate(response.ironmongery, response.folder_ids);
+                    var isSelected = String(jQuery('#IronmongeryID').val()) === String(ironmongeryId);
+                    var existsInDropdown = jQuery('#IronmongeryID option').filter(function () {
+                        return String(this.value) === String(ironmongeryId);
+                    }).length > 0;
+
+                    // New packs created from the door Add flow should be selected and drawn.
+                    if (preserveDoorState && (wasNew || !existsInDropdown)) {
+                        selectIronmongeryOnDoor(response.ironmongery, response.folder_ids);
+                        redrawHalspanCad();
+                        return;
+                    }
+
+                    // Existing selected packs: redraw only the chosen set.
+                    if (isSelected) {
                         jQuery('#IronmongeryID').trigger('change');
-                        // Halspan: the drawing function is not reachable through this
-                        // jQuery's trigger(). refreshHalspanCad() redraws from the
-                        // ironmongery set just loaded above.
-                        if (preserveDoorState && typeof window.refreshHalspanCad === 'function') {
-                            try {
-                                window.refreshHalspanCad();
-                            } catch (err) {
-                                console.error('Unable to redraw CAD after ironmongery update', err);
-                            }
-                        }
+                        redrawHalspanCad();
                     }
                 }
             },
@@ -380,32 +510,28 @@ window.addEventListener('load', function () {
         $editForm.submit();
     });
 
-    jQuery(document).on('click', '.refreshSelectedIronmongery', function () {
-        var selectedId = jQuery('#IronmongeryID').val();
-
-        if (!selectedId) {
-            alert('Please select an Ironmongery Set first.');
-            return;
-        }
-
-        if (typeof window.requestIronmongeryRefresh !== 'function') {
-            return;
-        }
-
-        var $btn = jQuery(this);
-        var originalText = $btn.text();
-        $btn.prop('disabled', true).text('Refreshing...');
-
-        var request = window.requestIronmongeryRefresh(selectedId, true);
-        var restore = function () {
-            $btn.prop('disabled', false).text(originalText);
+    jQuery(document).on('click', '.addSelectedIronmongery', function () {
+        var addUrl = @json(route('ironmongeryadd'));
+        var params = {
+            return_url: window.location.href,
+            source_page: 'door-config'
         };
+        var preserve = jQuery('#openIronmongeryEdit input[name="preserve_door_state"]').val() === '1';
+        var selectedFolderId = jQuery('#folder_id').val();
 
-        if (request && typeof request.always === 'function') {
-            request.always(restore);
-        } else {
-            restore();
+        if (preserve) {
+            params.preserve_door_state = '1';
+            if (typeof window.__snapshotHalspanDoorForm === 'function') {
+                window.__snapshotHalspanDoorForm();
+            }
         }
+
+        if (selectedFolderId) {
+            params.folder_id = selectedFolderId;
+        }
+
+        var query = jQuery.param(params);
+        window.open(addUrl + (addUrl.indexOf('?') === -1 ? '?' : '&') + query, '_blank');
     });
 });
 </script>
