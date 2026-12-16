@@ -44,7 +44,11 @@
                                 <a href="{{ route('folders.create') }}" class="btn-shadow btn btn-info float-right">
                                     <i class="fas fa-folder-plus"></i> Add Folder
                                 </a>
-                                                                <a href="{{route('ironmongeryadd')}}" class="btn-shadow btn btn-info float-right mr-3">
+                                                                <a href="{{ route('ironmongeryadd', array_filter([
+                                    'return_url' => $returnUrl ?? null,
+                                    'source_page' => $sourcePage ?? null,
+                                    'preserve_door_state' => !empty($preserveDoorState) ? '1' : null,
+                                ])) }}" class="btn-shadow btn btn-info float-right mr-3">
                                     <i class="fa fa-edit" aria-hidden="true"></i> Add Ironmongery Set
                                 </a>
                             </div>

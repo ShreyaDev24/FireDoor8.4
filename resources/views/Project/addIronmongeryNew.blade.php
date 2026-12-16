@@ -181,7 +181,10 @@ input[type=number]::-webkit-outer-spin-button {
                                             <option value="">-- Select Folder --</option>
                                             @foreach($folders as $folder)
                                                 <option value="{{ $folder->id }}"
-                                                    @if(isset($item) && $item->folders->contains($folder->id)) selected @endif>
+                                                    @if(
+                                                        (isset($item) && $item->folders->contains($folder->id))
+                                                        || (!isset($item) && !empty($selectedFolderId) && (string) $selectedFolderId === (string) $folder->id)
+                                                    ) selected @endif>
                                                     {{ $folder->name }}
                                                 </option>
                                             @endforeach
