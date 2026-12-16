@@ -12701,6 +12701,7 @@ window.refreshHalspanCad = function () {
     }
     render($field);
 };
+window.refreshDoorCad = window.refreshHalspanCad;
 
 
 

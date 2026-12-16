@@ -50,11 +50,16 @@
                             </label>
                             <label for="select_ironmogery_set" style="display: none;">Select Ironmongery Set</label>
                             <div class="d-flex align-items-center">
-                                <select name="IronmongeryID" id="IronmongeryID" class="form-control" @if(empty($Item['IronmongerySet']) || $Item['IronmongerySet'] == "No") {{'disabled'}} @endif>
+                                <select name="IronmongeryID" id="IronmongeryID" class="form-control" style="min-width: 0;" @if(empty($Item['IronmongerySet']) || $Item['IronmongerySet'] == "No") {{'disabled'}} @endif>
                                     <option value="">Select Ironmongery Set</option>
                                 </select>
                                 <button type="button"
-                                        class="btn btn-info ml-2 editSelectedIronmongery"
+                                        class="btn btn-info ml-2 flex-shrink-0 addSelectedIronmongery"
+                                        title="Add a new Ironmongery Set">
+                                    Add
+                                </button>
+                                <button type="button"
+                                        class="btn btn-info ml-2 flex-shrink-0 editSelectedIronmongery"
                                         title="Edit Ironmongery">
                                     Edit
                                 </button>

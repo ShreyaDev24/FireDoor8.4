@@ -203,12 +203,28 @@
         return true;
     }
 
-    function redrawHalspanCad() {
-        if (!preserveDoorState || typeof window.refreshHalspanCad !== 'function') {
+    function redrawDoorCad() {
+        if (!preserveDoorState) {
             return;
         }
         try {
-            window.refreshHalspanCad();
+            if (typeof window.refreshDoorCad === 'function') {
+                window.refreshDoorCad();
+                return;
+            }
+            if (typeof window.refreshHalspanCad === 'function') {
+                window.refreshHalspanCad();
+                return;
+            }
+            if (window.jQuery && typeof render === 'function') {
+                var $field = jQuery('#IronmongeryID');
+                if (!$field.length) {
+                    $field = jQuery('#fireRating');
+                }
+                if ($field.length) {
+                    render($field);
+                }
+            }
         } catch (err) {
             console.error('Unable to redraw CAD after ironmongery update', err);
         }
@@ -242,14 +258,14 @@
                     // New packs created from the door Add flow should be selected and drawn.
                     if (preserveDoorState && (wasNew || !existsInDropdown)) {
                         selectIronmongeryOnDoor(response.ironmongery, response.folder_ids);
-                        redrawHalspanCad();
+                        redrawDoorCad();
                         return;
                     }
 
                     // Existing selected packs: redraw only the chosen set.
                     if (isSelected) {
                         jQuery('#IronmongeryID').trigger('change');
-                        redrawHalspanCad();
+                        redrawDoorCad();
                     }
                 }
             },
@@ -421,12 +437,22 @@
         if (ironmongeryId) {
             jQuery('#IronmongeryID').trigger('change');
         }
-        if (typeof window.refreshHalspanCad === 'function') {
-            try {
+        try {
+            if (typeof window.refreshDoorCad === 'function') {
+                window.refreshDoorCad();
+            } else if (typeof window.refreshHalspanCad === 'function') {
                 window.refreshHalspanCad();
-            } catch (err) {
-                console.error('Unable to redraw CAD after restoring the door form', err);
+            } else if (typeof render === 'function') {
+                var $restoreField = jQuery('#IronmongeryID');
+                if (!$restoreField.length) {
+                    $restoreField = jQuery('#fireRating');
+                }
+                if ($restoreField.length) {
+                    render($restoreField);
+                }
             }
+        } catch (err) {
+            console.error('Unable to redraw CAD after restoring the door form', err);
         }
         try {
             localStorage.removeItem('halspanDoorDraft');
@@ -443,8 +469,9 @@
         onIronmongeryUpdatedMessage(event.data);
     });
 
-    // Halspan only. postMessage needs window.opener, which form target=_blank
-    // does not always keep. localStorage and BroadcastChannel still reach this tab.
+    // When preserveDoorState is on (door-config Add/Edit). postMessage needs
+    // window.opener, which form target=_blank does not always keep.
+    // localStorage and BroadcastChannel still reach this tab.
     if (preserveDoorState) {
         window.addEventListener('storage', function (event) {
             if (event.key !== 'halspanIronmongeryUpdated' || !event.newValue) {
