@@ -49,11 +49,6 @@ var svg = d3.select("#container")
 var DoorUrl = $("#door_url").text();
 
 const render = (CustomElement = null) => {
-    // The Render Image button calls render() with no element. Keep that path
-    // drawing from the current form instead of stopping on a missing .attr.
-    if (!CustomElement || typeof CustomElement.attr !== 'function') {
-        CustomElement = $('#fireRating');
-    }
 
     function createLine(color, strokeWidth, x1, y1, x2, y2) {
         svg.append('line')
@@ -12683,26 +12678,12 @@ setTimeout(() => {
     .attr("preserveAspectRatio", "xMidYMid meet"); // 🧠 center in both X and Y
 
   // ✅ Zoom & pan enabled
-  if (typeof svgPanZoom === 'function') {
-    svgPanZoom(svgElement, options);
-  }
+  svgPanZoom(svgElement, options);
 }, 100);
 
 
 
 }
-
-// Called after an ironmongery set is reloaded by AJAX. render() lives in this
-// file, so the door drawing updates without a full page load.
-window.refreshHalspanCad = function () {
-    var $field = $('#IronmongeryID');
-    if (!$field.length) {
-        $field = $('#fireRating');
-    }
-    render($field);
-};
-window.refreshDoorCad = window.refreshHalspanCad;
-
 
 
 

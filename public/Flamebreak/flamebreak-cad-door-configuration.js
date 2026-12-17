@@ -12693,16 +12693,6 @@ setTimeout(() => {
 //     var element = $(this);
 //     render(element);
 // });
-// Called after an ironmongery set is reloaded by AJAX. render() lives in this
-// file, so the door drawing updates without a full page load.
-window.refreshDoorCad = function () {
-    var $field = $('#IronmongeryID');
-    if (!$field.length) {
-        $field = $('#fireRating');
-    }
-    render($field);
-};
-
 $(document).ready(function () {
 
 
