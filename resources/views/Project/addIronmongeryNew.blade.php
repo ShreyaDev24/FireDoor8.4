@@ -140,6 +140,9 @@ input[type=number]::-webkit-outer-spin-button {
             {{csrf_field()}}
             <input type="hidden" name="addironmongeryID" value="@if(isset($item)){{$item->id}}@endif">
             <input type="hidden" name="ProjectId" id="ProjectId" value="@if(!empty($pid)){{$pid}}@endif">
+            <input type="hidden" name="return_url" value="{{ $returnUrl ?? '' }}">
+            <input type="hidden" name="source_page" value="{{ $sourcePage ?? '' }}">
+            <input type="hidden" name="preserve_door_state" value="{{ !empty($preserveDoorState) ? '1' : '' }}">
             <div class="tab-content">
                 <!-- Fitting Hardware/Ironmongery -->
                 <div class="main-card mb-3 custom_card">
@@ -178,7 +181,10 @@ input[type=number]::-webkit-outer-spin-button {
                                             <option value="">-- Select Folder --</option>
                                             @foreach($folders as $folder)
                                                 <option value="{{ $folder->id }}"
-                                                    @if(isset($item) && $item->folders->contains($folder->id)) selected @endif>
+                                                    @if(
+                                                        (isset($item) && $item->folders->contains($folder->id))
+                                                        || (!isset($item) && !empty($selectedFolderId) && (string) $selectedFolderId === (string) $folder->id)
+                                                    ) selected @endif>
                                                     {{ $folder->name }}
                                                 </option>
                                             @endforeach
