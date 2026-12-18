@@ -184,10 +184,6 @@ html, body {
                                         <a class="btn btn-primary" data-toggle="tab" href="#frame-section">Frame</a>
                                         <input type="hidden" value="2039px">
                                     </li>
-                                    <li class="optionItem">
-                                        <a class="btn btn-primary" data-toggle="tab" href="#ironmongery-section">Ironmongery</a>
-                                        <input type="hidden" value="2348px">
-                                    </li>
                                     <li class="optionItem framehideshow">
                                         <a class="btn btn-primary" data-toggle="tab" href="#over-panel-section">Overpanel/Fanlight</a>
                                         <input type="hidden" value="2656px">
@@ -248,10 +244,6 @@ html, body {
 
                             <div id="frame-section" class="tab-pane fade framehideshow">
                                 @include("Items.Halspan.HalspanDoorModules.Frame")
-                            </div>
-
-                            <div id="ironmongery-section" class="tab-pane fade">
-                                @include("Items.Halspan.HalspanDoorModules.Ironmongery")
                             </div>
 
                             <div id="over-panel-section" class="tab-pane fade framehideshow">
@@ -366,7 +358,6 @@ html, body {
                     @endif
                 </div>
                 </form>
-                @include('Items.partials.openIronmongeryEdit', ['preserveDoorState' => true])
                 <div class="tab-content" id="opDiv">
                     <div id="door" class="tab-pane active">
                         <div id='container'></div>
@@ -379,7 +370,7 @@ html, body {
 </div>
 
 
-<script src="{{ url('/') }}/Halspan/halspan-cad-door-configuration.js?v={{ filemtime(public_path('Halspan/halspan-cad-door-configuration.js')) }}"></script>
+<script src="{{url('/')}}/Halspan/halspan-cad-door-configuration.js"></script>
 <script src="{{url('/')}}/Halspan/halspan-build-of-material-for-cad-door.js"></script>
 <script src="{{asset('Halspan/halspan-custome-rules.js')}}"></script>
 <script src="{{asset('Halspan/halspan-fd30-qmark-rules.js')}}"></script>

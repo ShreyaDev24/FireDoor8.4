@@ -12467,7 +12467,7 @@ $('input[name="vP2Width"]').val(newVP1Height).trigger('change');
 
 
             // console.log(LeafWidth2ForMap,LeafWidth1ForMap,'width.............................')
-            if(LeafWidth2ForMap<LeafWidth1ForMap){
+            if ((LeafWidth2ForMap < LeafWidth1ForMap) || (LeafWidth2ForMap == LeafWidth1ForMap && Handing == 'DD')) {
                 svg.append("circle")
                                     .style("stroke", "black")
                                     .style("fill", "grey")
@@ -12638,16 +12638,6 @@ setTimeout(() => {
 //     var element = $(this);
 //     render(element);
 // });
-// Called after an ironmongery set is reloaded by AJAX. render() lives in this
-// file, so the door drawing updates without a full page load.
-window.refreshDoorCad = function () {
-    var $field = $('#IronmongeryID');
-    if (!$field.length) {
-        $field = $('#fireRating');
-    }
-    render($field);
-};
-
 $(document).ready(function () {
 
 
