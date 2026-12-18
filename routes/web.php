@@ -666,6 +666,7 @@ Route::prefix('quotation')->group(function (): void {
     Route::post('/showAccoustic', [App\Http\Controllers\DoorScheduleController::class,'showAccoustic'])->name('showAccoustic');
     Route::post('/doorStandardPrice', [App\Http\Controllers\DoorScheduleController::class,'doorStandardPrice'])->name('doorStandardPrice');
     Route::post('/IronmongeryIDPrice', [App\Http\Controllers\DoorScheduleController::class,'IronmongeryIDPrice'])->name('IronmongeryIDPrice');
+    Route::get('/refresh-ironmongery/{id}', [App\Http\Controllers\DoorScheduleController::class,'refreshIronmongery'])->whereNumber('id')->name('refreshIronmongery');
     Route::post('/generalLabourCost', [App\Http\Controllers\DoorScheduleController::class,'generalLabourCost'])->name('generalLabourCost');
     Route::post('/FrameCost', [App\Http\Controllers\DoorScheduleController::class,'FrameCost'])->name('FrameCost');
 
