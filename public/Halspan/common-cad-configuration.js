@@ -10403,7 +10403,7 @@ conditionalRenderItem(thumbturnDistance, thumbturnDistance * 5, 0, 255, 250,285,
 
 
                     // console.log(LeafWidth2ForMap,LeafWidth1ForMap,'width.............................')
-                    if(LeafWidth2ForMap<LeafWidth1ForMap){
+                    if ((LeafWidth2ForMap < LeafWidth1ForMap) || (LeafWidth2ForMap == LeafWidth1ForMap && Handing == 'DD')) {
                         svg.append("circle")
                                             .style("stroke", "black")
                                             .style("fill", "grey")

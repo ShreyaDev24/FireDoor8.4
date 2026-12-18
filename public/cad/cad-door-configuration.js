@@ -12522,7 +12522,7 @@ $('input[name="vP2Width"]').val(newVP1Height).trigger('change');
 
 
                     // console.log(LeafWidth2ForMap,LeafWidth1ForMap,'width.............................')
-                    if(LeafWidth2ForMap<LeafWidth1ForMap){
+                    if ((LeafWidth2ForMap < LeafWidth1ForMap) || (LeafWidth2ForMap == LeafWidth1ForMap && Handing == 'DD')) {
                         svg.append("circle")
                                             .style("stroke", "black")
                                             .style("fill", "grey")
