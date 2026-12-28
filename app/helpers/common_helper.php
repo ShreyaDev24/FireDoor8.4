@@ -57,18 +57,18 @@ use App\Models\{OverpanelGlassGlazing,SelectedOverpanelGlassGlazing};
 use App\Models\{SelectedScreenGlass,ScreenGlassType,SelectedScreenGlazing,ScreenGlazingType};
 
 
-function getMyLaborCost($type, $data) {
-    $res = [];
-    if(!empty($data)){
+function getMyLaborCost($type, $data)
+{
+    if (!empty($data)) {
         foreach ($data as $k => $v) {
-            if($type == $v->type){
-                $res = $v->laborBomSettings;
-                break;
+
+            if ($type == $v->type) {
+                return $v->laborBomSettings ?? null;
             }
         }
     }
 
-    return $res;
+    return null;
 }
 
 function test(): void{
