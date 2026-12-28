@@ -106,14 +106,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control DoorLeafFacingVaneer" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control DoorLeafFacingVaneer" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFacingVaneer"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -150,14 +150,14 @@
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFacingKraftPaper"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFacingKraftPaper"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -194,14 +194,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFacingLaminate"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" onkeydown="if(event.key==='.'){event.preventDefault();}" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFacingLaminate"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -238,14 +238,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFacingPVC"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFacingPVC"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -282,14 +282,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishPrimed"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishPrimed"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -462,14 +462,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -506,14 +506,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishLacquered"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishLacquered"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -550,14 +550,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FrameFinishPrimed"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FrameFinishPrimed"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -734,14 +734,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FrameFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FrameFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -778,14 +778,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FrameFinishLacqured"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FrameFinishLacqured"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -822,14 +822,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control ExtLiner"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control ExtLiner"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -866,14 +866,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control ExtLinerandFrameFinish"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control ExtLinerandFrameFinish"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -910,14 +910,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control ExtLinerandFrameFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control ExtLinerandFrameFinishPainted"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -954,14 +954,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control ExtLinerandFrameFinishLacqured"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control ExtLinerandFrameFinishLacqured"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -998,14 +998,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanel2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanel2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1042,14 +1042,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishPrimed2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishPrimed2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1086,14 +1086,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishPainted2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishPainted2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1130,14 +1130,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafFinishLacquered2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafFinishLacquered2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1174,14 +1174,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanel"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanel"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1218,14 +1218,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanelandFireRatingFD30"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanelandFireRatingFD30"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1262,14 +1262,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanelandFireRatingFD60"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanelandFireRatingFD60"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1306,14 +1306,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanelandFireRating2FD30"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanelandFireRating2FD30"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1350,14 +1350,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control VisionPanelandFireRating2FD60"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control VisionPanelandFireRating2FD60"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1394,14 +1394,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DecorativeGroves"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DecorativeGroves"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1437,14 +1437,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DecorativeGrovesLeaf2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DecorativeGrovesLeaf2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1481,14 +1481,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorsetTypeSD"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorsetTypeSD"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1525,14 +1525,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorsetTypeSD2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorsetTypeSD2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1569,14 +1569,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorsetTypeDD"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorsetTypeDD"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1613,14 +1613,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorsetTypeDD2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorsetTypeDD2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1657,14 +1657,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control OverpanelFanlight"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control OverpanelFanlight"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1701,14 +1701,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control OverpanelFanlightGlazing"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control OverpanelFanlightGlazing"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1745,14 +1745,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control SideLight"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SideLight"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1788,14 +1788,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control SideLight2"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SideLight2"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1832,14 +1832,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control SideLightGlazing"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SideLightGlazing"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1875,14 +1875,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control SideLight2Glazing"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SideLight2Glazing"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1919,14 +1919,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control MachiningOfDoorFrame"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control MachiningOfDoorFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -1963,14 +1963,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FittingOfIntumescentToFrame"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FittingOfIntumescentToFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2006,14 +2006,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FittingOfIntumescentToFrameFD60"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FittingOfIntumescentToFrameFD60"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2050,14 +2050,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control HingeAssembley"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control HingeAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2093,14 +2093,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control HingeAssembleyLeafandHalfDD"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control HingeAssembleyLeafandHalfDD"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2137,14 +2137,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control LocksetAssembley"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LocksetAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2181,14 +2181,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control PlotLabelDoorsets"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control PlotLabelDoorsets"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2225,14 +2225,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control FrameAssembley"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FrameAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2270,14 +2270,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control PalletPackaging"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control PalletPackaging"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2314,14 +2314,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafProtectionPlasticSleeve"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafProtectionPlasticSleeve"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2358,14 +2358,14 @@
                                             <div class="position-relative form-group">
                                                 <label>Per Man<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_man[]" class="form-control DoorLeafProtectionPlasticSleeveFD60"
-                                                    value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                    value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control DoorLeafProtectionPlasticSleeveFD60"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2401,14 +2401,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafSizing" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafSizing" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LeafSizing"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2444,14 +2444,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafLiping" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafLiping" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LeafLiping"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2487,14 +2487,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafCalibration" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LeafCalibration" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LeafCalibration"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2530,14 +2530,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control PaintPrep" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control PaintPrep" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control PaintPrep"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2573,14 +2573,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LabourProcessForScallopedFrame" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LabourProcessForScallopedFrame" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LabourProcessForScallopedFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2616,14 +2616,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LabourAssemblyFor4SidedFrame" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LabourAssemblyFor4SidedFrame" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LabourAssemblyFor4SidedFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2659,14 +2659,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfScreenframe" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfScreenframe" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control MachiningOfScreenframe"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2702,14 +2702,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfGlazingBead" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfGlazingBead" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control MachiningOfGlazingBead"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2745,14 +2745,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfTransom" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfTransom" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control MachiningOfTransom"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2788,14 +2788,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfSubFrame" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control MachiningOfSubFrame" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control MachiningOfSubFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2831,14 +2831,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfScreenframe" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfScreenframe" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control CuttingOfScreenframe"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2874,14 +2874,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfGlazingBead" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfGlazingBead" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control CuttingOfGlazingBead"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2917,14 +2917,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfTransom" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfTransom" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control CuttingOfTransom"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -2960,14 +2960,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfSubFrame" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control CuttingOfSubFrame" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control CuttingOfSubFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3003,14 +3003,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control ScreenAssembley" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control ScreenAssembley" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control ScreenAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3046,14 +3046,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control TransomAssembley" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control TransomAssembley" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control TransomAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3089,14 +3089,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SubFrameAssembley" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SubFrameAssembley" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SubFrameAssembley"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3132,14 +3132,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlass" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlass" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FittingOfGlass"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3175,14 +3175,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlazingSystem" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlazingSystem" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FittingOfGlazingSystem"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3218,14 +3218,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlazingBead" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control FittingOfGlazingBead" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control FittingOfGlazingBead"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3261,14 +3261,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOf" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOf" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SprayFinishOf"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3304,14 +3304,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfScreenframe" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfScreenframe" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SprayFinishOfScreenframe"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3347,14 +3347,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishGlazingBead" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishGlazingBead" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SprayFinishGlazingBead"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3390,14 +3390,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfTransom" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfTransom" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SprayFinishOfTransom"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3433,14 +3433,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfSubFrame" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control SprayFinishOfSubFrame" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control SprayFinishOfSubFrame"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3476,14 +3476,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control PallettingPackaging" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control PallettingPackaging" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control PallettingPackaging"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -3519,14 +3519,14 @@
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                             <label>Per Man<span class="text-danger">*</span></label>
-                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LoadingOfLorry" value="@if(isset($data->labour_cost_per_man)){{$data->labour_cost_per_man}}@else{{ $bomSetting->labour_cost_per_man }}@endif">
+                                                <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  onkeydown="if(event.key==='.'){event.preventDefault();}" name="labour_cost_per_man[]" class="form-control LoadingOfLorry" value="{{ $data->labour_cost_per_man ?? $bomSetting->labour_cost_per_man ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="position-relative form-group">
                                                 <label>Per Machine<span class="text-danger">*</span></label>
                                                 <input type="number" pattern="[0-9]+(\.[0-9][0-9]?)?" step="0.01" min="0"  name="labour_cost_per_machine[]" class="form-control LoadingOfLorry"
-                                                    value="@if(isset($data->labour_cost_per_machine)){{$data->labour_cost_per_machine}}@else{{ $bomSetting->labour_cost_per_machine }}@endif">
+                                                    value="{{ $data->labour_cost_per_machine ?? $bomSetting->labour_cost_per_machine ?? '' }}">
                                             </div>
                                         </div>
                                     </div>

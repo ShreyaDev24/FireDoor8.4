@@ -119,18 +119,18 @@ function isFlamebreakFd60QMarkEnabled($pageId, $fireRating, $qMark = null): bool
     return (int) $pageId === 7 && ((string) $fireRating === 'FD60' || (string) $fireRating === 'FD60s' ||  (string) $fireRating === 'NFR');
 }
 
-function getMyLaborCost($type, $data) {
-    $res = [];
-    if(!empty($data)){
+function getMyLaborCost($type, $data)
+{
+    if (!empty($data)) {
         foreach ($data as $k => $v) {
-            if($type == $v->type){
-                $res = $v->laborBomSettings;
-                break;
+
+            if ($type == $v->type) {
+                return $v->laborBomSettings ?? null;
             }
         }
     }
 
-    return $res;
+    return null;
 }
 
 function test(): void{
