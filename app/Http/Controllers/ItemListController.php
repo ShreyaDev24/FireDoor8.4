@@ -2139,7 +2139,12 @@ class ItemListController extends Controller
                     $sqlGetConditions = array_merge($sqlGetConditions, [['selected_intumescentseals2.selected_firerating', $fireRatingValue],['selected_intumescentseals2.selected_tag', $fireRatingValue], [ 'selected_intumescentseals2.selected_Point2height', '>=', $leafHeightNoOPValue], [ 'selected_intumescentseals2.selected_Point2width', '>=', $leafWidth1Value]]);
 
                 }
-                if (!empty($request->leafWidth1Value) && !empty($request->leafHeightNoOPValue) && !empty($request->intumescentSealType)) {
+                $isHalspanFD30 = (
+                    (int) $pageId === 2
+                    && $fireRatingValue === 'FD30'
+                );
+                
+                if (!empty($request->leafWidth1Value) && !empty($request->leafHeightNoOPValue) && !empty($request->intumescentSealType) && $isHalspanFD30) {
                     $getConditions = array_merge($getConditions, [
                         ['setting_intumescentseals2.FireOnly', $request->intumescentSealType]
                     ]);
