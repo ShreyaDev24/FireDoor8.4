@@ -94,7 +94,7 @@
                                                 id="toggleCompanyCode"
                                                 name="doorPlugActivated"
                                                 value="1"
-                                                {{ ($currency->doorPlugActivated == 1) ? 'checked' : '' }}>
+                                                {{ $currency?->doorPlugActivated == 1 ? 'checked' : '' }}>
 
                                             <label for="toggleCompanyCode">Enable Door Plug</label>
                                         </div>
